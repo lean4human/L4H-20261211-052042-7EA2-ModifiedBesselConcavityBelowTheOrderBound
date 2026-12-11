@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every real order $\\nu$ and every real $u>0$, write\n$$\nK_\\nu(u)=\\int_0^\\infty e^{-u\\cosh t}\\cosh(\\nu t)\\,dt.\n$$",
+      "id": "bessel-integral",
+      "lean_fragment": "  let besselK : ℝ → ℝ → ℝ := fun ν u =>\n    ∫ t in Set.Ioi (0 : ℝ), Real.exp (-u * Real.cosh t) * Real.cosh (ν * t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive real $x,y$, real $r$ and $\\lambda\\in[0,1]$, the weighted power mean is\n$$\nM_r^\\lambda(x,y)=\n\\begin{cases}\n\\bigl(\\lambda x^r+(1-\\lambda)y^r\\bigr)^{1/r},&r\\ne 0,\\\\\nx^\\lambda y^{1-\\lambda},&r=0.\n\\end{cases}\n$$\nThe weight $\\lambda$ belongs to the first argument in both branches, as in the weighted quasi-arithmetic mean definition.",
+      "id": "power-mean",
+      "lean_fragment": "  let powerMean : ℝ → ℝ → ℝ → ℝ → ℝ := fun r weight x y =>\n    if r = 0 then\n      Real.rpow x weight * Real.rpow y (1 - weight)\n    else\n      Real.rpow (weight * Real.rpow x r + (1 - weight) * Real.rpow y r) (1 / r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whenever $p\\ge 0$, $q<0$ and $|\\nu|\\ge -p/q$. Do there exist real $p,q,\\nu$ with $p\\ge 0$, $q<0$ and $|\\nu|<-p/q$",
+      "id": "order-relaxation",
+      "lean_fragment": "  ∃ p q ν : ℝ,\n    0 ≤ p ∧ q < 0 ∧ |ν| < -(p / q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every pair of distinct positive real numbers $x,y$ and every real $\\lambda\\in(0,1)$,\n$$\nK_\\nu\\!\\left(M_p^\\lambda(x,y)\\right)>M_q^\\lambda\\!\\left(K_\\nu(x),K_\\nu(y)\\right)?\n$$",
+      "id": "strict-concavity",
+      "lean_fragment": "      ∀ x y weight : ℝ, 0 < x → 0 < y → x ≠ y → 0 < weight → weight < 1 →\n        powerMean q weight (besselK ν x) (besselK ν y) <\n          besselK ν (powerMean p weight x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This is the strict mean inequality. At $x=y$ or $\\lambda\\in\\{0,1\\}$ the two sides agree.",
+      "id": "boundary-cases",
+      "lean_fragment": "      ∀ x y weight : ℝ, 0 < x → 0 < y → x ≠ y → 0 < weight → weight < 1 →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6aeca16143b9301f20f0603693d6f6e39056c246",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for real exponents and an order below the threshold such that the same strict concavity holds at every pair of distinct positive arguments and every interior weight.",
+      "credit": "Árpád Baricz, Saminathan Ponnusamy, and Matti Vuorinen pose the question in Section Five of Functional inequalities for modified Bessel functions. They prove the sufficient bound in part c of Theorem Four.",
+      "motivation": "The authors give a sufficient lower bound on the absolute order for strict concavity with respect to two power means. The question asks whether that sufficient range can be enlarged.",
+      "statement": "Part c of Theorem Four gives strict $(p,q)$-concavity of the modified Bessel function of the second kind $u\\mapsto K_\\nu(u)$ on $(0,\\infty)$ whenever $p\\ge 0$, $q<0$ and $|\\nu|\\ge -p/q$. Do there exist real $p,q,\\nu$ with $p\\ge 0$, $q<0$ and $|\\nu|<-p/q$ such that, for every pair of distinct positive real numbers $x,y$ and every real $\\lambda\\in(0,1)$,\n$$\nK_\\nu\\!\\left(M_p^\\lambda(x,y)\\right)>M_q^\\lambda\\!\\left(K_\\nu(x),K_\\nu(y)\\right)?\n$$\nThis is the strict mean inequality. At $x=y$ or $\\lambda\\in\\{0,1\\}$ the two sides agree.",
+      "title": "Can the order bound for modified Bessel concavity be lowered?"
+    },
+    "zh": {
+      "contribution": "冻结命题询问是否存在实指数和绝对值低于下界的阶数，使同一个严格凹性不等式对任意两个不同的正实自变量及每个内点权重成立。",
+      "credit": "阿尔帕德·巴里茨、萨米纳坦·蓬努萨米和马蒂·武奥里宁在《修正贝塞尔函数的函数不等式》第五节第四问中提出这个子问，并在第四定理第三项证明了充分条件。",
+      "motivation": "原作者给出了一个阶数绝对值下界。满足该下界时，第二类修正贝塞尔函数关于两个幂平均严格凹。这个子问考察阶数范围能否扩大。",
+      "statement": "第四定理第三项给出，当 $p\\ge 0$、$q<0$ 且 $|\\nu|\\ge -p/q$ 时，第二类修正贝塞尔函数 $u\\mapsto K_\\nu(u)$ 在 $(0,\\infty)$ 上严格 $(p,q)$-凹。是否存在实数 $p,q,\\nu$ 满足 $p\\ge 0$、$q<0$ 且 $|\\nu|<-p/q$，使得对任意不同的正实数 $x,y$ 和任意实数 $\\lambda\\in(0,1)$ 都有\n$$\nK_\\nu\\!\\left(M_p^\\lambda(x,y)\\right)>M_q^\\lambda\\!\\left(K_\\nu(x),K_\\nu(y)\\right)?\n$$\n这是严格的均值不等式。当 $x=y$ 或 $\\lambda\\in\\{0,1\\}$ 时，两边相等。",
+      "title": "修正贝塞尔函数严格凹性的阶数下界能否降低？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052042-7EA2-ModifiedBesselConcavityBelowTheOrderBound",
+  "review_scope": {
+    "boundary_cases": "Equality with the order threshold lies in the theorem range. The zero input exponent gives an empty below threshold order range. Coincident inputs and endpoint weights give equality in the comparison.",
+    "correspondence": {
+      "conclusion": "For the same triple, every two distinct positive real inputs and every real interior weight satisfy the strict concavity comparison on the positive half line.",
+      "correspondence": "An affirmative answer requires a triple with the original exponent signs and a strictly smaller absolute order, keeping the strict concavity conclusion on the same domain.",
+      "definitions": "Equation Three on printed page two specifies the Bessel integral. Section Three on printed page seven gives the weighted means and the comparison defining concavity.",
+      "hypotheses": "The input exponent is nonnegative and the output exponent negative. The new real order has absolute value strictly below the sufficient threshold.",
+      "reviewer": "site-review-rDQYQIKNz02_n5wsVgPbgx8EeAIt4SQDVLQGRIFza-I",
+      "scope": "The question expressly distinguishes two parts of Theorem Four. This target covers the part c order question with the argument of the Bessel function as the variable.",
+      "source_statement": "The second sentence of Question Four on printed page twelve explicitly asks whether the order condition in part c of Theorem Four can be relaxed."
+    },
+    "dependencies": "The source anchors are Equation Three, Section Three through Equation Eleven and Lemma D, and part c of Theorem Four, together with Question Four. The target imports Mathlib and defines both mathematical objects locally.",
+    "domains": "All exponents, orders, arguments and weights are real. The Bessel arguments and the inputs to each mean are positive, and strictness uses an interior weight.",
+    "nonvacuity": "Input exponent one, output exponent negative one and order zero meet the parameter conditions. Distinct positive arguments and interior weights exist for every candidate triple.",
+    "preparer": "site-publication-6aeca16143b9301f20f0603693d6f6e39056c246",
+    "reviewer": "site-review-rDQYQIKNz02_n5wsVgPbgx8EeAIt4SQDVLQGRIFza-I",
+    "source_sha256": "909b6ada88541f192002e1ac19d7d78be369f4b12ca4d34018bea906aa4bf0b3",
+    "target_digest": "e53515b124543cd241a5bf83d37903ca53193f47049c87a9d55031a436ab56c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Árpád Baricz",
+      "Saminathan Ponnusamy",
+      "Matti Vuorinen"
+    ],
+    "locator": "Section Five, Question Four, second sentence, on part c of Theorem Four, printed page twelve. Theorem Four is on printed page nine.",
+    "path": "README.md",
+    "prior_credit": "The authors ask whether the order conditions in their theorem can be relaxed and prove strict concavity in the stated order range. The issue here is whether that range can be enlarged for the concavity assertion.",
+    "revision": "6aeca16143b9301f20f0603693d6f6e39056c246",
+    "sha256": "909b6ada88541f192002e1ac19d7d78be369f4b12ca4d34018bea906aa4bf0b3"
+  },
+  "source_digest": "909b6ada88541f192002e1ac19d7d78be369f4b12ca4d34018bea906aa4bf0b3",
+  "sources": {
+    "README.md": {
+      "sha256": "909b6ada88541f192002e1ac19d7d78be369f4b12ca4d34018bea906aa4bf0b3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let besselK : ℝ → ℝ → ℝ := fun ν u =>\n    ∫ t in Set.Ioi (0 : ℝ), Real.exp (-u * Real.cosh t) * Real.cosh (ν * t)\n  let powerMean : ℝ → ℝ → ℝ → ℝ → ℝ := fun r weight x y =>\n    if r = 0 then\n      Real.rpow x weight * Real.rpow y (1 - weight)\n    else\n      Real.rpow (weight * Real.rpow x r + (1 - weight) * Real.rpow y r) (1 / r)\n  ∃ p q ν : ℝ,\n    0 ≤ p ∧ q < 0 ∧ |ν| < -(p / q) ∧\n      ∀ x y weight : ℝ, 0 < x → 0 < y → x ≠ y → 0 < weight → weight < 1 →\n        powerMean q weight (besselK ν x) (besselK ν y) <\n          besselK ν (powerMean p weight x y)\n",
+    "state": "preparing",
+    "target_digest": "e53515b124543cd241a5bf83d37903ca53193f47049c87a9d55031a436ab56c3"
+  },
+  "target_id": "proposition"
+}

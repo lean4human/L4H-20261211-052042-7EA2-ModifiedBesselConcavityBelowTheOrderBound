@@ -24,6 +24,30 @@
           "value": "判定充分条件所覆盖的阶数范围以外，是否还有满足严格凹性结论的阶数。"
         }
       },
+      "review": {
+        "boundary_cases": "Equality with the order threshold lies in the theorem range. The zero input exponent gives an empty below threshold order range. Coincident inputs and endpoint weights give equality in the comparison.",
+        "correspondence": {
+          "conclusion": "For the same triple, every two distinct positive real inputs and every real interior weight satisfy the strict concavity comparison on the positive half line.",
+          "correspondence": "An affirmative answer requires a triple with the original exponent signs and a strictly smaller absolute order, keeping the strict concavity conclusion on the same domain.",
+          "definitions": "Equation Three on printed page two specifies the Bessel integral. Section Three on printed page seven gives the weighted means and the comparison defining concavity.",
+          "hypotheses": "The input exponent is nonnegative and the output exponent negative. The new real order has absolute value strictly below the sufficient threshold.",
+          "reviewer": "site-review-rDQYQIKNz02_n5wsVgPbgx8EeAIt4SQDVLQGRIFza-I",
+          "scope": "The question expressly distinguishes two parts of Theorem Four. This target covers the part c order question with the argument of the Bessel function as the variable.",
+          "source_statement": "The second sentence of Question Four on printed page twelve explicitly asks whether the order condition in part c of Theorem Four can be relaxed."
+        },
+        "dependencies": "The source anchors are Equation Three, Section Three through Equation Eleven and Lemma D, and part c of Theorem Four, together with Question Four. The target imports Mathlib and defines both mathematical objects locally.",
+        "domains": "All exponents, orders, arguments and weights are real. The Bessel arguments and the inputs to each mean are positive, and strictness uses an interior weight.",
+        "evidence": {
+          "audit_sha256": "bfb99cc11cba6d6fe51093203d42ddf7e8e9b0f19aa44b64b2073ec29e683fdc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "42e092aef9e2adb2794c66a030fc52574d7d58eee4992f52f7faa69c80a07f30"
+        },
+        "nonvacuity": "Input exponent one, output exponent negative one and order zero meet the parameter conditions. Distinct positive arguments and interior weights exist for every candidate triple.",
+        "preparer": "site-publication-6aeca16143b9301f20f0603693d6f6e39056c246",
+        "reviewer": "site-review-rDQYQIKNz02_n5wsVgPbgx8EeAIt4SQDVLQGRIFza-I",
+        "source_sha256": "909b6ada88541f192002e1ac19d7d78be369f4b12ca4d34018bea906aa4bf0b3",
+        "target_digest": "e53515b124543cd241a5bf83d37903ca53193f47049c87a9d55031a436ab56c3"
+      },
       "source": {
         "authors": [
           "Árpád Baricz",
@@ -36,7 +60,7 @@
         "revision": "6aeca16143b9301f20f0603693d6f6e39056c246",
         "sha256": "909b6ada88541f192002e1ac19d7d78be369f4b12ca4d34018bea906aa4bf0b3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e53515b124543cd241a5bf83d37903ca53193f47049c87a9d55031a436ab56c3"
     }
   }
