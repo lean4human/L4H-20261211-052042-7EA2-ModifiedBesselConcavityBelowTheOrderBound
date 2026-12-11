@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052042-7EA2-ModifiedBesselConcavityBelowTheOrderBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Part c of Theorem Four gives strict $(p,q)$-concavity of the modified Bessel function of the second kind $u\\mapsto K_\\nu(u)$ on $(0,\\infty)$ whenever $p\\ge 0$, $q<0$ and $|\\nu|\\ge -p/q$. Do there exist real $p,q,\\nu$ with $p\\ge 0$, $q<0$ and $|\\nu|<-p/q$ such that, for every pair of distinct positive real numbers $x,y$ and every real $\\lambda\\in(0,1)$,\n$$\nK_\\nu\\!\\left(M_p^\\lambda(x,y)\\right)>M_q^\\lambda\\!\\left(K_\\nu(x),K_\\nu(y)\\right)?\n$$\nThis is the strict mean inequality. At $x=y$ or $\\lambda\\in\\{0,1\\}$ the two sides agree.",
+          "title": "Can the order bound for modified Bessel concavity be lowered?",
+          "value": "Determine whether the strict concavity statement holds for any order outside the range covered by its sufficient condition."
+        },
+        "zh": {
+          "statement": "第四定理第三项给出，当 $p\\ge 0$、$q<0$ 且 $|\\nu|\\ge -p/q$ 时，第二类修正贝塞尔函数 $u\\mapsto K_\\nu(u)$ 在 $(0,\\infty)$ 上严格 $(p,q)$-凹。是否存在实数 $p,q,\\nu$ 满足 $p\\ge 0$、$q<0$ 且 $|\\nu|<-p/q$，使得对任意不同的正实数 $x,y$ 和任意实数 $\\lambda\\in(0,1)$ 都有\n$$\nK_\\nu\\!\\left(M_p^\\lambda(x,y)\\right)>M_q^\\lambda\\!\\left(K_\\nu(x),K_\\nu(y)\\right)?\n$$\n这是严格的均值不等式。当 $x=y$ 或 $\\lambda\\in\\{0,1\\}$ 时，两边相等。",
+          "title": "修正贝塞尔函数严格凹性的阶数下界能否降低？",
+          "value": "判定充分条件所覆盖的阶数范围以外，是否还有满足严格凹性结论的阶数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Árpád Baricz",
+          "Saminathan Ponnusamy",
+          "Matti Vuorinen"
+        ],
+        "locator": "Section Five, Question Four, second sentence, on part c of Theorem Four, printed page twelve. Theorem Four is on printed page nine.",
+        "path": "README.md",
+        "prior_credit": "The authors ask whether the order conditions in their theorem can be relaxed and prove strict concavity in the stated order range. The issue here is whether that range can be enlarged for the concavity assertion.",
+        "revision": "6aeca16143b9301f20f0603693d6f6e39056c246",
+        "sha256": "909b6ada88541f192002e1ac19d7d78be369f4b12ca4d34018bea906aa4bf0b3"
+      },
+      "state": "preparing",
+      "target_digest": "e53515b124543cd241a5bf83d37903ca53193f47049c87a9d55031a436ab56c3"
+    }
+  }
 }
