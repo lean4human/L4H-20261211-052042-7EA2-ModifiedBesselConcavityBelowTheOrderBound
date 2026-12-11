@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint at zero is a Lebesgue null set. Zero order is allowed and makes the second hyperbolic cosine equal to one.",
+      "clause": "bessel-integral",
+      "conclusion": "The same Bessel function appears at the two individual inputs and at their input mean. Its positive values give valid inputs to the output mean.",
+      "definitions": "Equation Three multiplies the exponential of negative argument times hyperbolic cosine by the hyperbolic cosine of order times the variable of integration. Lean has both factors.",
+      "dependencies": "The source is Equation Three on printed page two. The Lean integral restricts Lebesgue measure to the open positive half line.",
+      "hypotheses": "The two inputs are positive, and their input power mean is positive, so all three arguments are in the domain of the source formula.",
+      "nonvacuity": "The source defines the integral and gives positivity for every real order and every positive argument, so the applicable domain is nonempty.",
+      "quantifiers": "The Bessel integral takes a real order and is evaluated at real arguments in the positive half line.",
+      "scope_and_credit": "Baricz, Ponnusamy, and Vuorinen specify the integral and positivity in Section Two and use the same function in Question Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The geometric branch gives the correct zero exponent mean. On each endpoint of the weight interval the mean selects the corresponding input.",
+      "clause": "power-mean",
+      "conclusion": "The first mean uses the input exponent on the arguments and the second uses the output exponent on the Bessel values.",
+      "definitions": "The nonzero branch raises the weighted sum of real powers to the reciprocal exponent. The zero branch is the weighted geometric mean.",
+      "dependencies": "The general definition assigns the weight to the first input. The printed nonzero branch switches the weight. Replacing it by the complementary weight on both sides preserves the universal comparison since both exponents are nonzero for a candidate triple.",
+      "hypotheses": "The input arguments are positive and the Bessel outputs are positive by Equation Three, meeting the two mean domains.",
+      "nonvacuity": "The positive inputs make the weighted power sum positive throughout the closed unit interval, so the reciprocal real power is defined.",
+      "quantifiers": "The mean takes a real exponent, two positive real inputs and a weight in the closed unit interval. The strict comparison binds one shared interior weight.",
+      "scope_and_credit": "The general weighted definition and the special power means both occur on printed page seven of the source by the three authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The theorem includes equality with the threshold. A zero input exponent leaves no order below the threshold. A positive input exponent allows zero order in the parameter constraints.",
+      "clause": "order-relaxation",
+      "conclusion": "An affirmative answer requires at least one triple outside the sufficient order range with the very same strict concavity on the whole positive half line.",
+      "definitions": "The compared order is the absolute value of the real order of the second kind Bessel function. The threshold is the opposite of the input exponent divided by the output exponent.",
+      "dependencies": "Part c on printed page nine and its proof on page ten give the sufficient range. The integral is even in the order, agreeing with the absolute value in the theorem.",
+      "hypotheses": "The input exponent remains nonnegative and the output exponent remains negative as in part c. A candidate order must be strictly below the sufficient threshold in absolute value.",
+      "nonvacuity": "Input exponent one, output exponent negative one and order zero meet the parameter restrictions. The concavity conclusion for a candidate is a further obligation.",
+      "quantifiers": "One triple of real input exponent, output exponent and order is chosen before universally quantifying the arguments and weight.",
+      "scope_and_credit": "The authors ask explicitly about relaxing the order condition in part c in the second sentence of Question Four on printed page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality is strict at distinct arguments and interior weights. At coincident arguments or endpoint weights the means give equality.",
+      "clause": "strict-concavity",
+      "conclusion": "The Bessel value at the input mean exceeds the output mean of the Bessel values. Lean writes the smaller side first with a strict less than sign.",
+      "definitions": "The Bessel integral and the weighted power means define the two expressions compared. The same weight is used on each side.",
+      "dependencies": "Equation Eleven defines convexity and the following sentence reverses it for concavity. Lemma D and part c refer to its strict version.",
+      "hypotheses": "Separate Lean premises impose positivity of the two arguments, their distinctness, positive weight, and weight smaller than one.",
+      "nonvacuity": "The domain includes the distinct positive inputs one and two and the weight one half, for every candidate parameter triple.",
+      "quantifiers": "For the fixed triple the comparison must hold at every pair of distinct positive real arguments and every interior real weight.",
+      "scope_and_credit": "The strict comparison keeps the conclusion of the source authors in part c on printed page nine for the distinct order condition question on page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definitions include both endpoint weights. Strictness applies to weights between zero and one and to distinct inputs.",
+      "clause": "boundary-cases",
+      "conclusion": "The two sides agree when the inputs coincide or a weight is extreme. Lean encodes the strictness domain through its distinctness and interior weight premises.",
+      "definitions": "The power mean reduces to the common input for equal arguments and selects one input at the endpoints of the weight interval.",
+      "dependencies": "The boundary identities follow from the same two power mean branches and the strict comparison in Section Three.",
+      "hypotheses": "Positive inputs and positive Bessel outputs put these mean identities and their Bessel evaluations in the stated domain.",
+      "nonvacuity": "Every pair of distinct positive arguments at weight one half is admissible for the universal part of the target.",
+      "quantifiers": "The universal comparison quantifies all real arguments and weights and selects the nondegenerate cases through its premises.",
+      "scope_and_credit": "The frozen manuscript spells out the boundary behavior of the strict concavity statement in part c of the source theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "42e092aef9e2adb2794c66a030fc52574d7d58eee4992f52f7faa69c80a07f30",
+  "repository": "lean4human/L4H-20261211-052042-7EA2-ModifiedBesselConcavityBelowTheOrderBound",
+  "reviewer_operation": "site-review-rDQYQIKNz02_n5wsVgPbgx8EeAIt4SQDVLQGRIFza-I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second sentence of Question Four explicitly asks whether the order condition of part c can be relaxed. The theorem gives the original exponent signs, threshold and strict conclusion. The positive answer quantifies over one triple outside that threshold and requires the same strict inequality for every distinct positive pair and all interior weights. The integral and both power mean branches supply the definitions for that comparison. Both the first sentence and the order condition of part a have separate mathematical scopes.",
+  "source_digest": "909b6ada88541f192002e1ac19d7d78be369f4b12ca4d34018bea906aa4bf0b3",
+  "target_id": "proposition"
+}
